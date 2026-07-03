@@ -1,32 +1,41 @@
 PRAGMA foreign_keys = ON;
 
--- TODO 1:
--- Select all courses.
+SELECT * FROM courses ORDER BY course_id;
 
--- TODO 2:
--- Select all students.
+SELECT * FROM students ORDER BY id;
 
--- TODO 3:
--- Select students older than 20.
+SELECT * FROM students WHERE age > 20 ORDER BY age DESC, id;
 
--- TODO 4:
--- Show student names together with course names.
+SELECT s.name AS student_name, c.course_name
+FROM students s
+JOIN courses c ON s.course_id = c.course_id
+ORDER BY s.id;
 
--- TODO 5:
--- Count how many students are in each course.
+SELECT c.course_name, COUNT(s.id) AS student_count
+FROM courses c
+LEFT JOIN students s ON c.course_id = s.course_id
+GROUP BY c.course_id, c.course_name
+ORDER BY c.course_id;
 
--- TODO 6:
--- Update the first students age.
+UPDATE students
+SET age = 20
+WHERE id = 1;
 
--- Check the update.
+SELECT * FROM students WHERE id = 1;
 
--- TODO 7:
--- Move second student to a different course.
+UPDATE students
+SET course_id = 3
+WHERE id = 2;
 
--- Check the update using JOIN.
+SELECT s.id, s.name AS student_name, s.age, c.course_name
+FROM students s
+JOIN courses c ON s.course_id = c.course_id
+WHERE s.id = 2;
 
--- TODO 8:
--- Delete one student.
+DELETE FROM students
+WHERE id = 5;
 
--- TODO 9:
--- Check the final result.
+SELECT s.id, s.name AS student_name, s.email, s.age, c.course_name
+FROM students s
+JOIN courses c ON s.course_id = c.course_id
+ORDER BY s.id;
